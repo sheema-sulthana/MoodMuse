@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Recommendation 🎶</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1 class="logo">🌈 MoodMuse 🎶</h1>
+
+  <div class="flip-card">
+    <div class="flip-card-inner">
+      <div class="flip-card-front">
+        <img src="{{ song.cover }}" alt="{{ song.title }}" class="poster">
+      </div>
+      <div class="flip-card-back">
+        <h2>{{ emoji }} {{ song.title }}</h2>
+        <p><strong>Movie:</strong> {{ song.movie }}</p>
+        <p><strong>Mood:</strong> {{ mood.capitalize() }}</p>
+
+        <!-- Spotify embed player -->
+        <iframe src="{{ song.spotify_url }}" 
+                width="100%" height="80" 
+                frameborder="0" 
+                allowtransparency="true" 
+                allow="encrypted-media">
+        </iframe>
+
+        <!-- Trailer Button -->
+        <a href="{{ song.trailer }}" target="_blank">
+          <button class="trailer-btn">🎬 Watch Trailer</button>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <a href="/" class="back">⬅ Back</a>
+</body>
+</html>

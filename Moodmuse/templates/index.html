@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MoodMuse 🎶</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1 class="logo">🌈 MoodMuse 🎶</h1>
+  <p class="subtitle">Pick your mood & flip into music 🎬</p>
+
+  <form action="/recommend" method="post" class="mood-container">
+    {% for mood, emoji in moods.items() %}
+      <button class="mood-btn" name="mood" value="{{ mood }}">
+        {{ emoji }} {{ mood.capitalize() }}
+      </button>
+    {% endfor %}
+  </form>
+</body>
+</html>

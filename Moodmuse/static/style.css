@@ -1,0 +1,159 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee);
+  background-size: 300% 300%;
+  animation: gradientBG 12s ease infinite;
+  margin: 0;
+  padding: 20px;
+  color: white;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.logo {
+  font-size: 3em;
+  background: linear-gradient(90deg, #ff512f, #dd2476, #24c6dc, #ff512f);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: pulse 2s infinite alternate;
+}
+
+@keyframes pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+
+.subtitle {
+  font-size: 1.3em;
+  margin-bottom: 30px;
+}
+
+.mood-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+.mood-btn {
+  background: rgba(255,255,255,0.2);
+  border: 2px solid white;
+  border-radius: 20px;
+  padding: 12px 20px;
+  font-size: 1.1em;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.mood-btn:hover {
+  background: white;
+  color: #ff4b2b;
+  transform: scale(1.1);
+}
+
+.flip-card {
+  background-color: transparent;
+  width: 280px;
+  height: 400px;
+  perspective: 1000px;
+  margin: 30px auto;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.flip-card-front {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flip-card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.flip-card-back {
+  background: rgba(255,255,255,0.1);
+  color: white;
+  transform: rotateY(180deg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, rgba(0,0,0,0.4), rgba(0,0,0,0.7));
+}
+
+.flip-card-back h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.4em;
+  margin-bottom: 5px;
+}
+
+.flip-card-back p {
+  font-family: 'Roboto', sans-serif;
+  font-size: 1em;
+  margin: 2px 0;
+}
+
+.flip-card-back iframe {
+  width: 100%;
+  max-width: 260px;
+  height: 80px;
+  border-radius: 10px;
+}
+
+.trailer-btn {
+  background: #ff4b2b;
+  border: none;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 15px;
+  cursor: pointer;
+  font-size: 1em;
+  margin-top: 10px;
+  transition: background 0.3s;
+}
+
+.trailer-btn:hover {
+  background: #ff9068;
+}
+
+.back {
+  display: block;
+  margin-top: 45px; /* moved a bit further down */
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 1.1em;
+}
